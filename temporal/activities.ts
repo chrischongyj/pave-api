@@ -2,7 +2,7 @@ import fetch from 'node-fetch';
 import type { BillState } from '../src/types.ts';
 
 export async function saveFinalInvoice(state: BillState): Promise<void> {
-  const resp = await fetch('http://localhost:8080/api/invoices', {
+  const resp = await fetch('http://localhost:4000/api/invoices', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
