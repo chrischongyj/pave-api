@@ -1,0 +1,17 @@
+// Worker file to run Temporal workflows and activities, run with:  npx ts-node --esm ./temporal/worker.ts
+
+import { Worker } from '@temporalio/worker';
+import { fileURLToPath } from 'node:url';
+
+async function run() {
+  const workflowsPath = fileURLToPath(new URL('./workflows.ts', import.meta.url));
+
+  const worker = await Worker.create({
+    workflowsPath,
+    taskQueue: 'billing-queue'
+  });
+
+  await worker.run();
+}
+
+run().catch(console.error);
